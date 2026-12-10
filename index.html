@@ -37,7 +37,8 @@
     /* تصميم الوثيقة - أسود وأزرق كحلي عميق */
     .doc-wrap { overflow-x: auto; max-width: 100%; }
     #cert {
-      width: 750px; min-width: 750px; background: #04060b; border: 2px solid #173b8a; border-radius: 10px;
+            width: 980px; min-width: 980px; background: #04060b; border: 2px solid #173b8a; border-radius: 10px;
+
       padding: 20px 24px 18px 40px; position: relative; color: #ffffff;
       background-image: radial-gradient(circle at top right, rgba(23,59,138,0.22), transparent 50%),
                         linear-gradient(180deg, #070c17 0%, #030408 100%);
@@ -75,7 +76,8 @@
     .v-dot { font-size: 9px; color: #3b82f6; font-weight: 800; letter-spacing: 1px; }
     .v-dot::before { content: "● "; color: #1d4ed8; }
     .pill-tag { background: rgba(23,59,138,0.28); border: 1px solid #1e40af; color: #93c5fd; font-size: 11px; font-weight: 800; padding: 3px 14px; border-radius: 20px; }
-    .img-frame { width: 100%; height: 240px; background: #020408; border: 1px solid #111d38; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .img-frame { width: 100%; height: 310px; background: #020408; border: 1px solid #111d38; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+
     .img-frame img { width: auto; height: auto; max-width: 100%; max-height: 100%; display: block; }
     .img-placeholder { color: #334155; font-size: 11px; font-weight: 700; text-align: center; padding: 0 10px; }
 
@@ -317,7 +319,8 @@
 
   async function copyCertImg() {
     const st = g('stMsg'); st.style.color = '#60a5fa'; st.innerText = 'جاري نسخ صورة الوثيقة...';
-    const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#070a12', useCORS: true });
+        const cv = await html2canvas(g('cert'), { scale: 2.5, backgroundColor: '#04060b', useCORS: true });
+
     cv.toBlob(async b => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة الوثيقة! الصقها في الديسكورد بـ Ctrl + V'; });
   }
 
