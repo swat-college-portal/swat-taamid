@@ -4,8 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SWAT COMMAND // بوابة التعميد</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+    <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
     body {
@@ -103,8 +104,9 @@
     <div class="fld"><label>مسؤول تعديل الرولات والاسم</label><input id="m4" class="save-id" placeholder="أيدي المسؤول"></div>
     <div class="fld"><label>المدربين (أيديات بينها مسافة)</label><input id="trainers" class="save-id" placeholder="أيديات المدربين"></div>
     <div class="grid-4" style="grid-template-columns:1fr 1fr; margin:0;">
-      <div class="drop-z" tabindex="0" onpaste="pasteImg(event,'img1')" onclick="g('f1').click()">📸 صورة اللبس<input type="file" id="f1" accept="image/*" style="display:none" onchange="loadImg(this,'img1')"></div>
-      <div class="drop-z" tabindex="0" onpaste="pasteImg(event,'img2')" onclick="g('f2').click()">🛡️ صورة الرولات<input type="file" id="f2" accept="image/*" style="display:none" onchange="loadImg(this,'img2')"></div>
+            <div class="drop-z" tabindex="0" onpaste="pasteImg(event,'img1')" onclick="readClip('img1')">📸 لصق صورة اللبس العسكري<input type="file" id="f1" accept="image/*" style="display:none" onchange="loadImg(this,'img1')"></div>
+      <div class="drop-z" tabindex="0" onpaste="pasteImg(event,'img2')" onclick="readClip('img2')">🛡️ لصق صورة إثبات الرولات<input type="file" id="f2" accept="image/*" style="display:none" onchange="loadImg(this,'img2')"></div>
+
     </div>
   </div>
   <div class="act-row">
@@ -205,6 +207,16 @@
     for (let i = 0; i < items.length; i++) if (items[i].type.indexOf('image') !== -1) { const r = new FileReader(); r.onload = ev => showImg(id, ev.target.result); r.readAsDataURL(items[i].getAsFile()); }
   }
   function fmtM(v) { return (!v || !v.trim()) ? '   ' : v.trim().split(/\s+/).map(x => x.replace(/\D/g, '').length >= 15 ? '<@' + x.replace(/\D/g, '') + '>' : x).join(' '); }
+  async function readClip(id) {
+    try {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const type = item.types.find(t => t.startsWith('image/'));
+        if (type) { const blob = await item.getType(type); const r = new FileReader(); r.onload = e => showImg(id, e.target.result); r.readAsDataURL(blob); return; }
+      }
+      g(id === 'img1' ? 'f1' : 'f2').click();
+    } catch (e) { g(id === 'img1' ? 'f1' : 'f2').click(); }
+  }
 
   async function copyCertImg() {
     const st = g('stMsg'); st.style.color = '#fff'; st.innerText = 'جاري نسخ صورة الوثيقة...';
