@@ -3,90 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>بوابة تعميد السوات | SWAT Accreditation</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>SWAT TACTICAL ACCREDITATION | بوابة التعميد</title>
+    <link href="https://googleapis.com" rel="stylesheet">
   <script src="https://cloudflare.com"></script>
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: #070a11; color: #f8fafc; padding: 18px; display: flex; flex-direction: column; align-items: center; }
-    .wrap { max-width: 1220px; width: 100%; display: grid; grid-template-columns: 420px 1fr; gap: 20px; }
+    body {
+      background-color: #050505;
+      background-image: radial-gradient(#1a1a1a 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: #ffffff; padding: 20px; display: flex; flex-direction: column; align-items: center;
+    }
+    .wrap { max-width: 1240px; width: 100%; display: grid; grid-template-columns: 420px 1fr; gap: 22px; }
     @media (max-width: 1050px) { .wrap { grid-template-columns: 1fr; } }
-    .panel { background: #0e1422; border: 1px solid #1e293b; border-radius: 14px; padding: 16px; }
-    .panel h2 { color: #eab308; font-size: 16px; border-bottom: 1px solid #1e293b; padding-bottom: 8px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-    .sec-lbl { color: #38bdf8; font-size: 12px; font-weight: 800; margin: 10px 0 6px; border-right: 3px solid #eab308; padding-right: 7px; }
+
+    .panel { background: #0c0c0c; border: 1px solid #262626; border-top: 3px solid #ffffff; border-radius: 10px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+    .panel h2 { color: #ffffff; font-size: 16px; border-bottom: 1px solid #222; padding-bottom: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .live-pill { font-family: monospace; font-size: 10px; background: #171717; border: 1px solid #404040; color: #e5e5e5; padding: 3px 8px; border-radius: 4px; }
+    .sec-lbl { color: #ffffff; font-size: 12px; font-weight: 800; margin: 12px 0 7px; border-right: 3px solid #ffffff; padding-right: 8px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06)); padding-top: 3px; padding-bottom: 3px; }
     .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .fld { display: flex; flex-direction: column; gap: 3px; }
-    .fld label { font-size: 11px; color: #94a3b8; font-weight: 700; }
-    input, select { background: #161f33; border: 1px solid #2a3752; color: #fff; padding: 8px 10px; border-radius: 8px; font-size: 12px; outline: none; width: 100%; }
-    input:focus, select:focus { border-color: #eab308; }
-    .paste-box { background: #131b2e; border: 1.5px dashed #3b82f6; border-radius: 8px; padding: 8px; text-align: center; font-size: 11px; color: #cbd5e1; cursor: pointer; transition: 0.2s; }
-    .paste-box:hover, .paste-box:focus { border-color: #eab308; background: #1a243d; outline: none; }
-    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-    button { border: none; padding: 11px 8px; border-radius: 9px; font-weight: 800; font-size: 12px; cursor: pointer; color: #fff; transition: 0.2s; }
-    .b-img { background: #eab308; color: #090d16; }
-    .b-txt { background: #2563eb; }
-    #stMsg { text-align: center; font-size: 12px; font-weight: 700; margin-top: 8px; min-height: 18px; }
+    .fld label { font-size: 11px; color: #a3a3a3; font-weight: 700; }
+    input, select { background: #141414; border: 1px solid #2e2e2e; color: #ffffff; padding: 8px 10px; border-radius: 6px; font-size: 12px; outline: none; width: 100%; transition: 0.2s; }
+    input:focus, select:focus { border-color: #ffffff; background: #1a1a1a; }
+
+    .paste-box { background: #111111; border: 1.5px dashed #525252; border-radius: 8px; padding: 10px 8px; text-align: center; font-size: 11px; color: #d4d4d4; cursor: pointer; transition: 0.2s; }
+    .paste-box:hover, .paste-box:focus { border-color: #ffffff; background: #1c1c1c; color: #ffffff; outline: none; }
+
+    .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    button { padding: 12px 8px; border-radius: 7px; font-weight: 900; font-size: 12px; cursor: pointer; transition: 0.2s; }
+    .b-img { background: #ffffff; color: #000000; border: 1px solid #ffffff; }
+    .b-img:hover { background: #d4d4d4; }
+    .b-txt { background: #171717; color: #ffffff; border: 1px solid #ffffff; }
+    .b-txt:hover { background: #262626; }
+    #stMsg { text-align: center; font-size: 12px; font-weight: 700; margin-top: 10px; min-height: 18px; }
+
     .cert-outer { overflow-x: auto; display: flex; justify-content: center; }
-    #cert { width: 760px; min-width: 760px; background: #0c1220; border: 2px solid #263554; border-radius: 12px; padding: 22px 26px 22px 42px; position: relative; color: #fff; background-image: radial-gradient(circle at top right, rgba(37,99,235,0.12), transparent 45%), linear-gradient(180deg, #0e1628 0%, #090d18 100%); }
-    .side-rail { position: absolute; left: 12px; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 10px; letter-spacing: 3px; color: #475569; font-weight: 800; white-space: nowrap; }
-    .c-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e2d4a; padding-bottom: 14px; }
-    .c-badge { background: rgba(59,130,246,0.15); border: 1px solid #3b82f6; color: #60a5fa; font-size: 9px; padding: 2px 10px; border-radius: 20px; display: inline-block; letter-spacing: 1px; margin-bottom: 4px; font-weight: 800; }
+    #cert {
+      width: 760px; min-width: 760px; background: #080808; border: 2px solid #ffffff; border-radius: 8px;
+      padding: 22px 26px 22px 44px; position: relative; color: #ffffff;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 45%),
+                        repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 4px);
+    }
+    .side-rail {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%) rotate(-90deg);
+      font-family: monospace; font-size: 9px; letter-spacing: 3px; color: #737373; font-weight: 800; white-space: nowrap;
+    }
+
+    .tac-strip { display: flex; justify-content: space-between; align-items: center; background: #121212; border: 1px solid #262626; padding: 4px 10px; border-radius: 4px; margin-bottom: 12px; font-family: monospace; font-size: 10px; color: #a3a3a3; direction: ltr; }
+    .tac-strip span b { color: #ffffff; }
+
+    .c-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #262626; padding-bottom: 14px; }
+    .c-badge { background: #ffffff; color: #000000; font-size: 9px; padding: 2px 10px; border-radius: 3px; display: inline-block; letter-spacing: 1.5px; margin-bottom: 5px; font-weight: 900; }
     .c-title { font-size: 27px; font-weight: 900; letter-spacing: 0.5px; color: #ffffff; line-height: 1.1; }
-    .c-sub { font-size: 12px; color: #eab308; font-weight: 700; margin-top: 3px; }
-    .swat-seal { width: 76px; height: 76px; border-radius: 50%; border: 3px solid #94a3b8; background: #0f172a; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 0 15px rgba(0,0,0,0.6); overflow: hidden; }
-    .swat-seal img { width: 100%; height: 100%; object-fit: cover; }
-    .swat-seal span { font-size: 16px; font-weight: 900; color: #eab308; letter-spacing: 1px; }
-    .swat-seal small { font-size: 7px; color: #cbd5e1; }
-    .issue-line { font-size: 10px; color: #64748b; font-weight: 800; margin: 10px 0 8px; text-align: left; direction: ltr; }
-    .top-bar { display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; background: #11192c; border: 1px solid #223152; border-radius: 10px; padding: 10px 14px; align-items: center; text-align: center; }
-    .tb-item small { display: block; font-size: 10px; color: #94a3b8; }
-    .tb-item strong { font-size: 16px; font-weight: 900; color: #fff; }
-    .tb-unit { background: #eab308; color: #090d16; border-radius: 25px; padding: 4px 12px; }
-    .tb-unit small { color: #1e293b; font-weight: 800; }
-    .tb-unit strong { color: #090d16; font-size: 18px; direction: ltr; display: inline-block; }
-    .cap-sec { margin-top: 14px; background: #0a0f1c; border: 1px solid #1e2d4a; border-radius: 10px; padding: 10px; }
+    .c-sub { font-size: 12px; color: #a3a3a3; font-weight: 700; margin-top: 3px; }
+    .swat-seal { width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid #ffffff; background: #000000; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; }
+    .swat-seal img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%) contrast(115%); }
+    .swat-seal span { font-size: 16px; font-weight: 900; color: #ffffff; letter-spacing: 1px; }
+    .swat-seal small { font-size: 7px; color: #a3a3a3; }
+
+    .issue-line { font-family: monospace; font-size: 10px; color: #737373; font-weight: 800; margin: 10px 0 8px; text-align: left; direction: ltr; }
+
+    .top-bar { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; background: #111111; border: 1px solid #333333; border-radius: 6px; padding: 10px 12px; align-items: center; text-align: center; }
+    .tb-item small { display: block; font-size: 10px; color: #a3a3a3; }
+    .tb-item strong { font-size: 15px; font-weight: 900; color: #ffffff; }
+    .tb-unit { background: #ffffff; color: #000000; border-radius: 5px; padding: 4px 8px; }
+    .tb-unit small { color: #404040; font-weight: 800; }
+    .tb-unit strong { color: #000000; font-size: 17px; direction: ltr; display: inline-block; }
+    .tb-next { background: #1c1c1c; border: 1.5px solid #ffffff; border-radius: 5px; padding: 3px 8px; }
+    .tb-next small { color: #d4d4d4; font-weight: 800; }
+    .tb-next strong { color: #ffffff; font-size: 17px; direction: ltr; display: inline-block; }
+
+    .cap-sec { margin-top: 14px; background: #0d0d0d; border: 1px solid #262626; border-radius: 6px; padding: 10px; }
     .cap-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .v-dot { font-size: 9px; color: #64748b; font-weight: 800; letter-spacing: 1px; }
-    .v-dot::before { content: "● "; color: #3b82f6; }
-    .pill-tag { background: rgba(37,99,235,0.2); border: 1px solid #3b82f6; color: #93c5fd; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; }
-    .img-frame { width: 100%; height: 245px; background: #05080f; border: 1px solid #1e293b; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .v-dot { font-family: monospace; font-size: 9px; color: #a3a3a3; font-weight: 800; letter-spacing: 1px; }
+    .v-dot::before { content: "■ "; color: #ffffff; }
+    .pill-tag { background: #1a1a1a; border: 1px solid #525252; color: #ffffff; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 4px; }
+    .img-frame { width: 100%; height: 245px; background: #030303; border: 1px solid #262626; border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .img-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .img-placeholder { color: #475569; font-size: 12px; font-weight: 700; }
+    .img-placeholder { color: #525252; font-size: 12px; font-weight: 700; }
+
     .bot-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; margin-top: 14px; }
-    .roles-box { background: #0a0f1c; border: 1px solid #1e2d4a; border-radius: 10px; padding: 10px; }
-    .roles-frame { width: 100%; height: 215px; background: #05080f; border: 1px solid #1e293b; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .roles-box { background: #0d0d0d; border: 1px solid #262626; border-radius: 6px; padding: 10px; }
+    .roles-frame { width: 100%; height: 215px; background: #030303; border: 1px solid #262626; border-radius: 5px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .roles-frame img { width: 100%; height: 100%; object-fit: contain; }
-    .info-card { background: #0f172a; border: 1px solid #1e2d4a; border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
-    .ic-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; padding-bottom: 8px; }
-    .ic-top h3 { font-size: 14px; font-weight: 900; color: #fff; }
-    .score-ring { width: 48px; height: 48px; border-radius: 50%; border: 3px solid #eab308; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #090d16; }
-    .score-ring strong { font-size: 13px; color: #fff; line-height: 1; direction: ltr; }
-    .score-ring span { font-size: 7px; color: #eab308; }
-    .ic-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #1e293b; padding: 6px 0; }
+
+    .info-card { background: #111111; border: 1px solid #333333; border-radius: 6px; padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; }
+    .ic-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #262626; padding-bottom: 8px; }
+    .ic-top h3 { font-size: 14px; font-weight: 900; color: #ffffff; }
+    .score-ring { width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #000000; }
+    .score-ring strong { font-size: 13px; color: #ffffff; line-height: 1; direction: ltr; }
+    .score-ring span { font-size: 7px; color: #a3a3a3; }
+
+    .ic-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed #262626; padding: 6px 0; }
     .ic-row:last-child { border-bottom: none; }
-    .ic-row span { font-size: 11px; color: #94a3b8; }
-    .ic-row strong { font-size: 13px; color: #fff; font-weight: 800; }
-    .c-foot { margin-top: 16px; border-top: 1px solid #1e2d4a; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .stamp { width: 62px; height: 62px; border-radius: 50%; border: 2.5px solid #eab308; color: #eab308; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); font-weight: 900; }
+    .ic-row span { font-size: 11px; color: #a3a3a3; }
+    .ic-row strong { font-size: 13px; color: #ffffff; font-weight: 800; }
+
+    .c-foot { margin-top: 16px; border-top: 1.5px solid #262626; padding-top: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .stamp { width: 64px; height: 64px; border-radius: 50%; border: 2.5px solid #ffffff; color: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); font-weight: 900; background: #0a0a0a; }
     .stamp span { font-size: 12px; }
-    .stamp small { font-size: 7px; letter-spacing: 1px; }
+    .stamp small { font-size: 7px; letter-spacing: 1px; color: #a3a3a3; }
     .f-mid { text-align: center; }
-    .f-mid h4 { font-size: 17px; font-weight: 900; color: #fff; }
-    .f-mid p { font-size: 11px; color: #eab308; font-weight: 800; }
-    .f-mid small { font-size: 10px; color: #94a3b8; direction: ltr; display: block; margin-top: 2px; }
+    .f-mid h4 { font-size: 17px; font-weight: 900; color: #ffffff; }
+    .f-mid p { font-size: 11px; color: #d4d4d4; font-weight: 800; letter-spacing: 2px; }
+    .f-mid small { font-family: monospace; font-size: 9px; color: #737373; direction: ltr; display: block; margin-top: 2px; }
     .barcode { text-align: center; }
     .bars { height: 28px; width: 95px; background: repeating-linear-gradient(90deg, #fff 0px, #fff 2px, transparent 2px, transparent 5px, #fff 5px, #fff 6px, transparent 6px, transparent 9px); margin-bottom: 3px; }
-    .barcode span { font-size: 11px; font-weight: 900; color: #cbd5e1; direction: ltr; display: block; }
+    .barcode span { font-family: monospace; font-size: 11px; font-weight: 900; color: #ffffff; direction: ltr; display: block; }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="panel">
-    <h2><span>⚔️ بوابة تعميد السوات</span><span style="font-size:11px;color:#94a3b8;">تحديث فوري</span></h2>
+    <h2><span>⚔️ بوابة تعميد السوات</span><span class="live-pill">TACTICAL B&amp;W</span></h2>
     <div class="sec-lbl">1. بيانات المتدرب (تظهر في الوثيقة والنص)</div>
     <div class="g2">
       <div class="fld"><label>اسم المتدرب (الرمز)</label><input id="uName" placeholder="مثال: Z06" oninput="upd()"></div>
-      <div class="fld"><label>رقم اليونت</label><input id="uUnit" placeholder="مثال: 110" oninput="upd()"></div>
+      <div class="fld"><label>رقم اليونت الحالي</label><input id="uUnit" placeholder="مثال: 110" oninput="upd()"></div>
     </div>
     <div class="g2">
       <div class="fld"><label>هوية اللعبة</label><input id="uId" placeholder="مثال: 273016" oninput="upd()"></div>
@@ -100,6 +135,7 @@
       <label>أيدي ديسكورد المتدرب (للمنشن في النص)</label>
       <input id="dTrainee" placeholder="أيدي المتدرب (مثال: 1263721065910243329)">
     </div>
+
     <div class="sec-lbl">2. إثباتات الصور (اضغط داخل المربع ثم Ctrl + V للصق)</div>
     <div class="g2">
       <div class="paste-box" tabindex="0" onpaste="pasteImg(event, 'img1')" onclick="g('f1').click()">
@@ -111,6 +147,7 @@
         <input type="file" id="f2" accept="image/*" style="display:none" onchange="loadImg(this, 'img2')">
       </div>
     </div>
+
     <div class="sec-lbl">3. المسؤولين والمدربين (تُحفظ تلقائياً في متصفحك)</div>
     <div class="g2">
       <div class="fld"><label>مسؤول الدسباش / البروتكلات (أيدي)</label><input id="m1" class="save-id" placeholder="أيدي المسؤول"></div>
@@ -124,32 +161,44 @@
       <label>المدربين (أيدي أو منشن مفصول بمسافة)</label>
       <input id="trainers" class="save-id" placeholder="اكتب أيديات المدربين بينها مسافة">
     </div>
+
     <div class="btns">
       <button type="button" class="b-img" onclick="copyCertImg()">🖼️ نسخ صورة الوثيقة</button>
       <button type="button" class="b-txt" onclick="copyTaamidTxt()">📋 نسخ نموذج التعميد</button>
     </div>
     <div id="stMsg"></div>
   </div>
+
   <div class="cert-outer">
     <div id="cert">
-      <div class="side-rail">RECRUITMENT AUTHORIZATION DOCUMENT</div>
+      <div class="side-rail">TACTICAL ACCREDITATION // SWAT DIVISION</div>
+
+      <div class="tac-strip">
+        <span>STATUS: <b>VERIFIED // ACTIVE</b></span>
+        <span id="docSerial">DOC-ID: #SWAT-8492</span>
+      </div>
+
       <div class="c-head">
         <div>
-          <span class="c-badge">RECRUITMENT AUTHORIZATION DOCUMENT</span>
+          <span class="c-badge">TACTICAL ACCREDITATION DOCUMENT</span>
           <div class="c-title">Special Weapons and Tactics</div>
           <div class="c-sub">Central Intelligence Agency Military College</div>
         </div>
         <div class="swat-seal">
           <img id="sealImg" src="swat.jpg" onerror="this.style.display='none'; g('sealTxt').style.display='block';">
-          <div id="sealTxt" style="display:none;"><span>SWAT</span><small>OFFICER'S CREED</small></div>
+          <div id="sealTxt" style="display:none;"><span>SWAT</span><small>TACTICAL UNIT</small></div>
         </div>
       </div>
+
       <div class="issue-line" id="issDate">ISSUED 2026-12-10</div>
+
       <div class="top-bar">
         <div class="tb-item"><small>الهوية</small><strong id="vId">273016</strong></div>
-        <div class="tb-item tb-unit"><small>الرقم التسلسلي</small><strong id="vUnit">[M-110]</strong></div>
+        <div class="tb-item tb-unit"><small>اليونت الحالي</small><strong id="vUnit">[U-110]</strong></div>
+        <div class="tb-item tb-next"><small>اليونت القادم</small><strong id="vNextUnit">[U-111]</strong></div>
         <div class="tb-item"><small>الاسم</small><strong id="vName">Z06</strong></div>
       </div>
+
       <div class="cap-sec">
         <div class="cap-head">
           <span class="v-dot">VERIFIED CAPTURE</span>
@@ -160,6 +209,7 @@
           <img id="img1" style="display:none;">
         </div>
       </div>
+
       <div class="bot-grid">
         <div class="roles-box">
           <div class="cap-head">
@@ -171,6 +221,7 @@
             <img id="img2" style="display:none;">
           </div>
         </div>
+
         <div class="info-card">
           <div class="ic-top">
             <div class="score-ring"><strong id="vScr">5/5</strong><span>درجة الاختبار</span></div>
@@ -184,37 +235,45 @@
           </div>
         </div>
       </div>
+
       <div class="c-foot">
         <div class="stamp"><span>معتمد</span><small>APPROVED</small></div>
         <div class="f-mid">
-          <h4>وثيقة قبول معتمدة</h4>
-          <p>SWAT</p>
-          <small id="footDate">Issue Date: 2026-12-10 • 03:21 PM Riyadh [GMT+3]</small>
+          <h4>وثيقة تعميد معتمدة</h4>
+          <p>SWAT DIVISION</p>
+          <small id="footDate">Issue Date: 2026-12-10 • 03:37 PM Riyadh [GMT+3]</small>
         </div>
         <div class="barcode">
           <div class="bars"></div>
-          <span id="vUnit2">[M-110]</span>
+          <span id="vUnit2">[U-110]</span>
         </div>
       </div>
     </div>
   </div>
 </div>
+
 <script>
   const g = id => document.getElementById(id);
   const bt = String.fromCharCode(96, 96, 96);
+  g('docSerial').innerText = 'DOC-ID: #SWAT-' + Math.floor(1000 + Math.random() * 9000);
+
   document.querySelectorAll('.save-id').forEach(el => {
     const saved = localStorage.getItem('taamid_' + el.id);
     if (saved) el.value = saved;
     el.addEventListener('input', () => localStorage.setItem('taamid_' + el.id, el.value));
   });
+
   function upd() {
     const nm = g('uName').value || 'Z06', id = g('uId').value || '273016';
-    const rawU = (g('uUnit').value || '110').replace(/\D/g, '') || '110', uStr = '[M-' + rawU + ']';
+    const rawU = parseInt((g('uUnit').value || '110').replace(/\D/g, ''), 10) || 110;
+    const uStr = '[U-' + rawU + ']', nextStr = '[U-' + (rawU + 1) + ']';
     g('vName').innerText = nm; g('vName2').innerText = nm;
     g('vId').innerText = id; g('vId2').innerText = id;
     g('vUnit').innerText = uStr; g('vUnit2').innerText = uStr;
+    g('vNextUnit').innerText = nextStr;
     g('vAge').innerText = g('uAge').value || '18'; g('vGen').innerText = g('uGen').value; g('vScr').innerText = g('uScr').value || '5/5';
   }
+
   function setTime() {
     const now = new Date();
     const ymd = now.toLocaleDateString('en-CA', { timeZone: 'Asia/Riyadh' });
@@ -223,6 +282,7 @@
     g('footDate').innerText = `Issue Date: ${ymd} • ${tm} Riyadh [GMT+3]`;
   }
   setTime();
+
   function showImg(targetId, src) {
     const im = g(targetId); im.src = src; im.style.display = 'block';
     g(targetId === 'img1' ? 'ph1' : 'ph2').style.display = 'none';
@@ -240,36 +300,20 @@
     if (!val || !val.trim()) return '   ';
     return val.trim().split(/\s+/).map(v => { const clean = v.replace(/\D/g, ''); return clean.length >= 15 ? `<@${clean}>` : v; }).join(' ');
   }
+
   async function copyCertImg() {
-    const st = g('stMsg'); st.style.color = '#eab308'; st.innerText = 'جاري تجهيز ونسخ صورة الوثيقة...';
+    const st = g('stMsg'); st.style.color = '#ffffff'; st.innerText = 'جاري تجهيز ونسخ صورة الوثيقة...';
     try {
-      const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#0c1220', useCORS: true });
+      const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#080808', useCORS: true });
       cv.toBlob(async blob => {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة وثيقة التعميد! الصقها في الديسكورد بـ Ctrl + V';
       }, 'image/png');
     } catch (e) { st.style.color = '#ef4444'; st.innerText = '❌ حدث خطأ أثناء النسخ: ' + e.message; }
   }
+
   async function copyTaamidTxt() {
     const st = g('stMsg');
     const trainee = fmtMention(g('dTrainee').value) !== '   ' ? fmtMention(g('dTrainee').value) : (g('uName').value || '   ');
     const m1 = fmtMention(g('m1').value), m2 = fmtMention(g('m2').value), m3 = fmtMention(g('m3').value), m4 = fmtMention(g('m4').value), tr = fmtMention(g('trainers').value);
     const txt = bt + "ansi\n\u001b[1;40m\u001b[2;2m\u001b[40m\u001b[47m\u001b[2;42m   【⭐⚔️   الـكـلـيـة العـسـكـريـة الـتـابـعـة السوات  ⭐⚔️  】\n\n" + bt + "\n\n" +
-      bt + "ansi\n\u001b[1;40m\u001b[2;2m\u001b[40m\u001b[47m\u001b[2;42m    【⭐⚔️  تــم بــفضـل الله اقـــامة دورة التعميد        【 ⭐⚔️\u001b[2;47m\u001b[0m\u001b[2;47m\u001b[0m\u001b[2;40m\u001b[0m\u001b[2;40m\u001b[0m \n" + bt + "\n\n" +
-      bt + "ansi\n\u001b[0;2m\u001b[1;2m\u001b[1;30m\u001b[1;47m      ‏«̶‏̶̶̶‏̶‏«̶‏̶̶̶   وتـــم تــدريــب الــمذكـــور ادنــــاه    ‏̶‏̶‏̶»̶‏̶̶̶‏̶‏»̶‏̶̶̶‏‏‏　    \u001b[0m\u001b[1;30m\u001b[0m\u001b[0m\u001b[0m\n" + bt + "\n\n" +
-      "———————————————————------------------------------\n\n" +
-      "**(  " + trainee + "  ) : الــمــتـدرب**\n\n\n**تــقــســيــم تــعـــليــم الـــمســؤوليــات**\n\n\n\n" +
-      "**مـسـوؤل تعـليـم ( الــدسـبـاش / الــبـروتــكــلات )**\n**( " + m1 + " )**\n\n" +
-      "**مـسـؤل تـعـلـيـم الـتـصــويـر (ســينــاريــوهــات / تـقــاريــر )**\n**( " + m2 + " )**\n\n" +
-      "**مـســؤل تعـليـم اعــلانــات ( قــبــول / تــحــريــر / تـوظــيــف )**\n**( " + m3 + " )**\n\n" +
-      "**مـســؤل تعديل الرولات و الاسم في الدسكورد الاساسي و الوزاري**\n**( " + m4 + " )**\n\n" +
-      "**تــنـبـيــة : يـجـب عـلـيـك الـتــنـويـه لـلمـتـدرب جـمـيـع مــايــخــص امـــور الــقـطــاع بــالــدس واللــعـبــة ومــافـي ذلــك مــركـز الــعــمليــات + لكل مســؤل يجب عليه امساك مســؤليه**\n\n" +
-      "———————————————————------------------------------\n\n" +
-      bt + "ansi\n\u001b[0;2m\u001b[1;2m\u001b[1;30m\u001b[1;47m ̶̶̶̶‏«̶‏̶̶̶‏̶‏«̶‏̶̶̶‏     : الــمــدربــيــــن     ‏̶‏»̶‏̶̶̶‏̶‏»̶‏̶̶̶‏‏‏     \u001b[0m\u001b[1;30m\u001b[0m\u001b[0m\u001b[0m\n" + bt + "\n\n" +
-      tr + "\n\n\n———————————————————------------------------------\n\n||<@&1455665674922754263>||";
-    await navigator.clipboard.writeText(txt);
-    st.style.color = '#3b82f6'; st.innerText = '✅ تم نسخ نموذج التعميد بالمنشنات! الصقه في الديسكورد بـ Ctrl + V';
-  }
-</script>
-</body>
-</html>
