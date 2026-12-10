@@ -144,14 +144,15 @@
     <div class="fld"><label>مسؤول تعديل الرولات والاسم</label><input id="m4" class="save-id" placeholder="أيدي المسؤول"></div>
     <div class="fld"><label>المدربين (أيديات بينها مسافة)</label><input id="trainers" class="save-id" placeholder="أيديات المدربين"></div>
     <div class="grid-4" style="grid-template-columns:1fr 1fr; margin:0;">
-            <div style="display:flex; gap:4px;">
-        <div class="drop-z" style="flex:1;" tabindex="0" onpaste="pasteImg(event,'img1')" onclick="readClip('img1')">📋 لصق اللبس</div>
-        <div class="drop-z" style="flex:1;" onclick="g('f1').click()">📁 ملف اللبس<input type="file" id="f1" accept="image/*" style="display:none" onchange="loadImg(this,'img1')"></div>
+                  <div style="display:flex; gap:4px;">
+        <button type="button" class="drop-z" style="flex:1; padding:8px 4px;" onclick="readClip('img1')">📋 لصق اللبس</button>
+        <label class="drop-z" style="flex:1; padding:8px 4px; margin:0; display:flex; align-items:center; justify-content:center;">📁 ملف اللبس<input type="file" id="f1" accept="image/*" style="display:none" onchange="loadImg(this,'img1')"></label>
       </div>
       <div style="display:flex; gap:4px;">
-        <div class="drop-z" style="flex:1;" tabindex="0" onpaste="pasteImg(event,'img2')" onclick="readClip('img2')">📋 لصق الرولات</div>
-        <div class="drop-z" style="flex:1;" onclick="g('f2').click()">📁 ملف الرولات<input type="file" id="f2" accept="image/*" style="display:none" onchange="loadImg(this,'img2')"></div>
+        <button type="button" class="drop-z" style="flex:1; padding:8px 4px;" onclick="readClip('img2')">📋 لصق الرولات</button>
+        <label class="drop-z" style="flex:1; padding:8px 4px; margin:0; display:flex; align-items:center; justify-content:center;">📁 ملف الرولات<input type="file" id="f2" accept="image/*" style="display:none" onchange="loadImg(this,'img2')"></label>
       </div>
+
 
   </div>
   <div class="act-row">
