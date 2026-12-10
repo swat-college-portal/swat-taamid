@@ -280,16 +280,28 @@
     const items = (e.clipboardData || window.clipboardData).items;
     for (let i = 0; i < items.length; i++) if (items[i].type.indexOf('image') !== -1) { const r = new FileReader(); r.onload = ev => showImg(id, ev.target.result); r.readAsDataURL(items[i].getAsFile()); }
   }
-  async function readClip(id) {
+    async function readClip(id) {
+    const st = g('stMsg');
     try {
       const items = await navigator.clipboard.read();
       for (const item of items) {
         const type = item.types.find(t => t.startsWith('image/'));
-        if (type) { const blob = await item.getType(type); const r = new FileReader(); r.onload = e => showImg(id, e.target.result); r.readAsDataURL(blob); return; }
+        if (type) {
+          const blob = await item.getType(type);
+          const r = new FileReader();
+          r.onload = e => { showImg(id, e.target.result); st.style.color = '#22c55e'; st.innerText = '✅ تم لصق الصورة من الحافظة!'; };
+          r.readAsDataURL(blob);
+          return;
+        }
       }
+      st.style.color = '#eab308'; st.innerText = '⚠️ الحافظة لا تحتوي على صورة؛ اختر الصورة من جهازك:';
       g(id === 'img1' ? 'f1' : 'f2').click();
-    } catch (e) { g(id === 'img1' ? 'f1' : 'f2').click(); }
+    } catch (e) {
+      st.style.color = '#60a5fa'; st.innerText = '💡 اختر الصورة من جهازك أو اضغط داخل المربع ثم Ctrl + V';
+      g(id === 'img1' ? 'f1' : 'f2').click();
+    }
   }
+
 
   function fmtM(v) { return (!v || !v.trim()) ? '   ' : v.trim().split(/\s+/).map(x => x.replace(/\D/g, '').length >= 15 ? '<@' + x.replace(/\D/g, '') + '>' : x).join(' '); }
 
