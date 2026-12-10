@@ -319,12 +319,22 @@
 
   function fmtM(v) { return (!v || !v.trim()) ? '   ' : v.trim().split(/\s+/).map(x => x.replace(/\D/g, '').length >= 15 ? '<@' + x.replace(/\D/g, '') + '>' : x).join(' '); }
 
-  async function copyCertImg() {
-    const st = g('stMsg'); st.style.color = '#60a5fa'; st.innerText = 'جاري نسخ صورة الوثيقة...';
-        const cv = await html2canvas(g('cert'), { scale: 2.5, backgroundColor: '#04060b', useCORS: true });
-
-    cv.toBlob(async b => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة الوثيقة! الصقها في الديسكورد بـ Ctrl + V'; });
+    async function copyCertImg() {
+    const st = g('stMsg'); st.style.color = '#60a5fa'; st.innerText = 'جاري تجهيز الصورة بأعلى دقة...';
+    const cert = g('cert');
+    const oldW = cert.style.width, oldMax = cert.style.maxWidth;
+    cert.style.width = '1150px'; cert.style.maxWidth = '1150px';
+    try {
+      const cv = await html2canvas(cert, { scale: 3, backgroundColor: '#04060b', useCORS: true });
+      cv.toBlob(async b => {
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
+        st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة الوثيقة بأعلى دقة! الصقها في الديسكورد بـ Ctrl + V';
+      });
+    } finally {
+      cert.style.width = oldW; cert.style.maxWidth = oldMax;
+    }
   }
+
 
     async function copyTaamidTxt() {
     const st = g('stMsg');
