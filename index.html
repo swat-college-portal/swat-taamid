@@ -218,11 +218,27 @@
     } catch (e) { g(id === 'img1' ? 'f1' : 'f2').click(); }
   }
 
-  async function copyCertImg() {
-    const st = g('stMsg'); st.style.color = '#fff'; st.innerText = 'جاري نسخ صورة الوثيقة...';
-    const cv = await html2canvas(g('cert'), { scale: 2, backgroundColor: '#090909', useCORS: true });
-    cv.toBlob(async b => { await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة الوثيقة! الصقها في الديسكورد بـ Ctrl + V'; });
+    async function copyCertImg() {
+    const st = g('stMsg'); st.style.color = '#fff'; st.innerText = 'جاري تجهيز الصورة...';
+    try {
+      if (typeof html2canvas === 'undefined') {
+        st.style.color = '#ef4444'; st.innerText = '❌ مكتبة التصوير لم تتحمل؛ حدث الصفحة (F5)'; return;
+      }
+      const cv = await html2canvas(g('cert'), { scale: 1.5, backgroundColor: '#090909', allowTaint: true, useCORS: true, logging: false });
+      cv.toBlob(async b => {
+        if (!b) { st.style.color = '#ef4444'; st.innerText = '❌ تعذر تحويل الوثيقة لصورة'; return; }
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]);
+          st.style.color = '#22c55e'; st.innerText = '✅ تم نسخ صورة الوثيقة! الصقها في الديسكورد بـ Ctrl + V';
+        } catch (err) {
+          st.style.color = '#ef4444'; st.innerText = '❌ المتصفح منع الحافظة: ' + err.message;
+        }
+      }, 'image/png');
+    } catch (e) {
+      st.style.color = '#ef4444'; st.innerText = '❌ خطأ: ' + e.message;
+    }
   }
+
 
   async function copyTaamidTxt() {
     const st = g('stMsg'), trn = fmtM(g('dTrainee').value) !== '   ' ? fmtM(g('dTrainee').value) : (g('uName').value || '   ');
